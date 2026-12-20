@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Color Match</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #eef2f8; color: #17233c; }
+        main { max-width: 480px; margin: 8vh auto; padding: 32px; background: white; border-radius: 20px; box-shadow: 0 12px 36px #1b31551a; text-align: center; }
+        h1 { margin: 0 0 8px; }
+        p { line-height: 1.5; }
+        #target { color: #3458bd; }
+        #choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+        .color { height: 100px; border: 0; border-radius: 12px; cursor: pointer; }
+        .color:hover { transform: scale(1.03); }
+        button:focus-visible { outline: 3px solid #17233c; outline-offset: 3px; }
+        #message { min-height: 24px; font-weight: bold; }
+        #reset { border: 0; border-radius: 8px; padding: 10px 18px; background: #17233c; color: white; cursor: pointer; }
+        @media (max-height: 700px) { main { margin: 12px auto; padding: 20px; } .color { height: 76px; } #choices { margin: 12px 0; } }
+        body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 15% 15%,#dce7ff,transparent 45%),radial-gradient(circle at 85% 85%,#ffe1ed,transparent 45%),#f4f5ff;} main{box-sizing:border-box;width:min(92vw,500px);margin:12px auto;padding:24px 28px;border:1px solid #fff;border-radius:28px;background:#ffffffeb;box-shadow:0 24px 60px #34467425;} h1{font-size:32px;letter-spacing:-1px;} h2{margin:12px 0;font-size:22px;} #target{display:inline-block;padding:4px 12px;border-radius:12px;background:#f0f3fa;} #choices{gap:12px;margin:18px 0 14px;} .color{height:72px;box-shadow:inset 0 2px 0 #ffffff70,0 6px 0 #17233c20,0 10px 20px #22395520;transition:transform .16s,box-shadow .16s;} .color:hover{transform:translateY(-3px) scale(1.02);} .color:active{transform:translateY(2px) scale(.98);} #message{margin:12px 0 8px;color:#3b5872;} #reset{border-radius:12px;padding:10px 20px;background:#25385e;transition:transform .16s,background .16s;} #reset:hover{background:#3454a0;transform:translateY(-2px);} </style>
+        </head>
+        <body>
+        <main>
+            <h1>Color Match</h1>
+            <p>Click the color named below.</p>
+            <h2>Find <span id="target"></span></h2>
+            <div id="choices">
+                <button class="color" style="background:#ef4444" aria-label="Red" onclick="check('Red')"></button>
+                <button class="color" style="background:#3b82f6" aria-label="Blue" onclick="check('Blue')"></button>
+                <button class="color" style="background:#22c55e" aria-label="Green" onclick="check('Green')"></button>
+                <button class="color" style="background:#facc15" aria-label="Yellow" onclick="check('Yellow')"></button>
+                </div>
+                <p id="message" aria-live="polite"></p>
+                <p>Score: <strong id="score">0</strong></p>
+                <button id="reset" onclick="resetGame()">Start over</button>
+            </main>
+            <script>
+                const colors = ['Red', 'Blue', 'Green', 'Yellow'];
+                let target = '';
+                let score = 0;
+                const targetLabel = document.getElementById('target');
+                const scoreLabel = document.getElementById('score');
+                const message = document.getElementById('message');
+                function nextRound() { target = colors[Math.floor(Math.random() * colors.length)]; targetLabel.textContent = target; targetLabel.style.color = ({Red:'#c62828', Blue:'#2458bd', Green:'#16803b', Yellow:'#947000'})[Math.random() < 0.5 ? target : colors.filter(c => c !== target)[Math.floor(Math.random() * (colors.length - 1))]]; }
+                function check(color) { if (color === target) { score++; scoreLabel.textContent = score; message.textContent = 'Correct! Choose the next color.'; nextRound(); } else { message.textContent = 'Not quite. Try again!'; } }
+                function resetGame() { score = 0; scoreLabel.textContent = score; message.textContent = ''; nextRound(); }
+                nextRound();
+                let streak=0; const streakLabel=document.createElement('strong'); streakLabel.textContent='0'; scoreLabel.parentElement.append('  |  Streak: ',streakLabel); scoreLabel.parentElement.style.cssText='width:fit-content;margin:8px auto 14px;padding:8px 16px;border-radius:99px;background:#eef2fb;'; document.querySelector('main>p').textContent='Pick the named color. Tiles shuffle each round.'; const baseRound=nextRound; nextRound=function(){baseRound(); const grid=document.getElementById('choices'); [...grid.children].sort(()=>Math.random()-.5).forEach(b=>grid.appendChild(b));}; const baseCheck=check; check=function(color){const correct=color===target; streak=correct?streak+1:0; baseCheck(color); streakLabel.textContent=streak; message.style.color=correct?'#16803b':'#c62828'; message.animate([{transform:'scale(.95)',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:300});}; const baseReset=resetGame; resetGame=function(){streak=0; streakLabel.textContent='0'; baseReset(); message.style.color='#3b5872';}; nextRound(); </script>
+                </body>
+                </html>
