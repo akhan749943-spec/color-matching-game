@@ -2,6 +2,14 @@
 
 A simple color-matching game made using Skydive's free version.
 
+## How I made it
+
+1. I used Skydive's free version and asked it to build a basic color-matching game in Visual Studio Code.
+2. Skydive created a single HTML file with HTML for the page, CSS for styling, and JavaScript for the game logic.
+3. I opened the file in Chrome to try it, then asked Skydive to let the prompt text sometimes match the named color.
+4. I asked Skydive to make the game more beautiful and interactive. It added shuffled tiles, a streak counter, and feedback.
+5. I asked Skydive to save the game and publish it for free. It added the HTML file as index.html in a public GitHub repository and enabled GitHub Pages.
+
 ## How to play
 
 Pick the tile matching the named color, not necessarily the color of the text. The tiles shuffle each round. Build your score and streak, or select Start over to reset.
